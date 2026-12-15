@@ -77,5 +77,5 @@ Write `No source bugs found.` when there are none.
 
 <!-- Filled in by /init-project (Step 3). Test directories and file naming; the runner command; fixture and factory style; which gates are safe to run, from which directory and in what environment (e.g. a clean env without .env); which checks are networked, paid or slow and must be left to the dev. Facts only; no secret values; nothing sensitive if the repo is public. -->
 - No test runner, test directory or test script exists; propose one (with how it would isolate MongoDB and Twilio) instead of writing tests.
-- The only package script is `start` (nodemon), which needs a live MongoDB and Twilio credentials: never run it.
+- The only package script is `start` (`node --watch ./bin/www`), which needs a live MongoDB and Twilio credentials: never run it.
 - Safe gate: `node --check <file>` for syntax. Nothing networked, seeded or SMS-sending runs from here.

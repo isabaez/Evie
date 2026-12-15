@@ -81,5 +81,5 @@ a rule break; low = a clarity problem likely to cause a bug later.
 <!-- Filled in by /init-project (Step 3). Facts CLAUDE.md doesn't already state that sharpen a review: hot-spot files many parts depend on, invariants that are easy to break, read-only commands safe to run. Facts only; no secret values; nothing sensitive if the repo is public. -->
 - Hot spot: `routes/index.js` (about 500 lines) holds every app route, the Twilio calls and the list/vote logic; `models/models.js` holds every Mongoose schema; `app.js` wires Passport and the session store.
 - Invariant: `router.use(...)` in `routes/index.js` is the authentication wall. Routes declared above it (`/listCheck`, `/verify/:id`) are public; anything new that needs a signed-in user goes below it.
-- Callback-style Mongoose 4 code: errors are mostly logged and dropped, and several handlers never send a response on error. Flag new code that copies that pattern.
+- Callback-style Mongoose 4 code, now installed against Mongoose 9, which rejects callbacks (rebuild in #16): errors are mostly logged and dropped, and several handlers never send a response on error. Flag new code that copies that pattern or passes a callback to a Mongoose call.
 - No tests, lint or typecheck. Safe read-only check: `node --check <file>`.

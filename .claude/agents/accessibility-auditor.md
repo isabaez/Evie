@@ -104,7 +104,7 @@ medium = an AA failure elsewhere; low = best practice.
 ## This project
 
 <!-- Filled in by /init-project (Step 3). The app URL(s) and how the dev starts the app (you never do); how the theme is chosen (OS preference, a toggle, an attribute or storage key); target viewports and devices; the minimum target size if above 24px; any contrast or lint script that's safe to run; pages worth checking. Facts only; no secret values; nothing sensitive if the repo is public. -->
-- App: http://localhost:3000 (`PORT` overrides), started by the dev with `npm start`; it needs a live MongoDB and Twilio credentials, and every page past `/login` and `/register` needs an SMS-verified account.
+- App: http://localhost:3000 (`PORT` overrides), started by the dev with `npm start`; it needs a live MongoDB and Twilio credentials, and every page past `/login` and `/register` needs an SMS-verified account. Until the rebuild in #16 it doesn't start on the installed packages, so audit statically.
 - Server-rendered Handlebars views in `views/`, wrapped by `views/layout.hbs` (Bootstrap 3.3.6 and Font Awesome 4.1 from CDNs).
 - Theme: light only; no dark mode or toggle. One stylesheet, `public/stylesheets/style.css`, with a single breakpoint at 500px.
 - Viewports: 375, 768, 1280. No contrast or lint script exists.

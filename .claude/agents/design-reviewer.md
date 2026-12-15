@@ -92,6 +92,6 @@ medium = an inconsistency users will notice; low = polish.
 ## This project
 
 <!-- Filled in by /init-project (Step 3). The app URL(s) and how the dev starts the app (you never do); how the theme is chosen (OS preference, a toggle, an attribute or storage key); target viewports and devices; where tokens and shared styles live if CLAUDE.md doesn't say; design references (a feedback tool, a style guide). Facts only; no secret values; nothing sensitive if the repo is public. -->
-- App: http://localhost:3000 (`PORT` overrides), started by the dev with `npm start`; it needs a live MongoDB and Twilio credentials, and every page past `/login` and `/register` needs an SMS-verified account.
+- App: http://localhost:3000 (`PORT` overrides), started by the dev with `npm start`; it needs a live MongoDB and Twilio credentials, and every page past `/login` and `/register` needs an SMS-verified account. Until the rebuild in #16 it doesn't start on the installed packages, so audit statically.
 - Styles: Bootstrap 3.3.6 plus `public/stylesheets/style.css` (no tokens or variables; one breakpoint at 500px). Logo: `public/evie.png`.
 - Theme: light only. Viewports: 375, 768, 1280.

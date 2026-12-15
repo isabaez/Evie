@@ -1,21 +1,23 @@
 # Evie — working agreements
 
 Evie is a 2016 group event-planning app: friends form a group, open a "list" of candidate events for a date range,
-vote yes or no on each, and get SMS updates. Express 4 renders Handlebars views; Passport local login; Mongoose 4 on
-MongoDB; Twilio SMS. `npm start` serves it on **port 3000** (`PORT` overrides) and needs a reachable MongoDB and
-Twilio credentials. README.md is the product doc: read the section for the area you are touching before changing it.
+vote yes or no on each, and get SMS updates. Express renders Handlebars views; Passport local login; Mongoose on
+MongoDB; Twilio SMS. The code is written for Express 4, Mongoose 4 and Twilio 2, but `package.json` installs Express 5,
+Mongoose 9, connect-mongo 6 and Twilio 6, so the app doesn't start until the rebuild (#16). `npm start` serves it on
+**port 3000** (`PORT` overrides) and needs a reachable MongoDB and Twilio credentials. README.md is the product doc:
+read the section for the area you are touching before changing it.
 
 ## Commands
 
 ```bash
-for f in app.js bin/www routes/*.js models/models.js seed.js schedule.js; do node --check "$f"; done  # syntax only; needs nothing installed
-npm start        # dev server on :3000 via nodemon; the dev runs it; needs MONGODB_URI, ACCOUNT_SID, AUTH_TOKEN, FROM_PHONE
+for f in app.js bin/www routes/*.js models/models.js seed.js; do node --check "$f"; done  # syntax only; needs nothing installed
+npm start        # dev server on :3000 via `node --watch`; the dev runs it; needs MONGODB_URI, ACCOUNT_SID, AUTH_TOKEN, FROM_PHONE
 node seed.js     # loads events.json into MongoDB (EventMaster); the dev runs it; stays connected, stop it with Ctrl-C
 ```
 
 - No lint, typecheck, test or build scripts exist.
-- On Node 24, `npm ci` fails compiling `fsevents@1` (pulled in by `nodemon@1`); `npm ci --ignore-scripts` installs.
-- `node schedule.js` requests `/listCheck` on the old Heroku URL, which no longer exists.
+- `npm ci` installs on Node 24; Mongoose 9 and its MongoDB driver 7 need Node 20.19 or newer.
+- `npm start` and `node seed.js` fail on the installed packages until #16 (see Gotchas).
 
 <!-- init-project:git-workflow v3 — managed by /init-project; re-sync replaces everything up to the end marker, so put project notes below it -->
 ## Git workflow
@@ -152,17 +154,19 @@ Fix each finding or list it as deferred in the PR body. Prefer these agents over
 
 ## Deployment
 
-- Not deployed. It ran on Heroku in 2016; `schedule.js` still points at that app, which is gone.
+- Not deployed. It ran on Heroku in 2016, where a scheduled job requested `/listCheck` to close expired lists; that
+  job (`schedule.js`) and the Heroku app are gone, so nothing calls `/listCheck` now.
 - No Procfile, Dockerfile or CI deploy exists.
 
 ## Gotchas
 
-- **SMS is broken.** The 2019 "npm install" commit moved `twilio` from ^2.9 to ^3.29, but `routes/index.js` still
-  calls the v2 `twilio.sendMessage`, which v3 doesn't have. Every SMS path (`/verify/:id`, `/listCheck`,
-  `/message/:lid`, `/confirm/:eid`) throws a TypeError.
-- **Startup needs live services.** `routes/index.js` builds the Twilio client when it loads ("username is required"
-  without `ACCOUNT_SID`), and Mongoose 4 crashes the process when the first connection to `MONGODB_URI` fails.
-- **Mongoose 4.13 bundles the 2.2 MongoDB driver**, which needs an old server (MongoDB 5.0 or older); not tested here.
+- **The code predates the installed packages** (#16 rebuilds it). `app.js` builds the session store with
+  `require('connect-mongo/es5')(session)`, which connect-mongo 6 doesn't have, so `npm start` fails while loading;
+  every Mongoose call passes a callback (`app.js`, `routes/`, `seed.js`), which Mongoose 7 and later reject; and the
+  SMS paths (`/verify/:id`, `/listCheck`, `/message/:lid`, `/confirm/:eid`) call the Twilio 2 `twilio.sendMessage`,
+  which Twilio 6 doesn't have.
+- **Startup needs live services.** `routes/index.js` builds the Twilio client when it loads, so it throws without
+  `ACCOUNT_SID`, and the process exits when the first connection to `MONGODB_URI` fails.
 - **Passwords are plain text**: stored by `routes/auth.js`, compared in the `app.js` local strategy. The session
   secret is the literal `"secret"` in `app.js`.
 - **GET routes change data with no ownership check**: `/deleteGroup/:gid`, `/message/:lid` and `/confirm/:eid` act
