@@ -1,8 +1,10 @@
-# OSV-Scanner exceptions. Each entry needs a reason and an expiry; see .claude/rules/security.md.
+# OSV-Scanner exceptions. .claude/rules/security.md requires the dev's approval and a reason for each entry;
+# this project also gives each one an expiry so it gets re-checked.
 
 [[IgnoredVulns]]
-# hbs 4.4.0 is the latest release and has no fix. The advisory needs user input passed as the options object of
-# res.render; every res.render call in app.js and routes/ passes fixed keys. #16 rebuilds the views (isabaez/Evie#16).
+# hbs 4.4.0 is the latest release and has no fix. The advisory needs user-controlled keys (such as layout or settings)
+# in the options object passed to res.render; every res.render call in app.js and routes/ passes an object literal
+# with fixed keys, and nothing sets res.locals or app.locals. #16 rebuilds the views (isabaez/Evie#16).
 id = "GHSA-7f5c-rpf4-86p8"
 ignoreUntil = 2027-03-31T00:00:00Z
-reason = "hbs has no fixed release; not reachable: res.render never receives user input. Revisit in the #16 rebuild."
+reason = "hbs has no fixed release; not reachable: res.render options are always literal objects with fixed keys, never user-controlled keys such as layout or settings. Revisit in the #16 rebuild."
