@@ -1,0 +1,8 @@
+# OSV-Scanner exceptions. Each entry needs a reason and an expiry; see .claude/rules/security.md.
+
+[[IgnoredVulns]]
+# hbs 4.4.0 is the latest release and has no fix. The advisory needs user input passed as the options object of
+# res.render; every res.render call in app.js and routes/ passes fixed keys. #16 rebuilds the views (isabaez/Evie#16).
+id = "GHSA-7f5c-rpf4-86p8"
+ignoreUntil = 2027-03-31T00:00:00Z
+reason = "hbs has no fixed release; not reachable: res.render never receives user input. Revisit in the #16 rebuild."

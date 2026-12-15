@@ -71,4 +71,4 @@ propose adding it.
 <!-- Filled in by /init-project. The QA branch's name and anything to restart after merging into it; where deploy steps are documented; the pre-PR checks and which of them need a running service. Facts only; nothing sensitive in a public repo. -->
 - QA branch: `beta`. Nothing runs from it yet (no deploy), so nothing restarts after merging into it.
 - No deploy steps are documented; the original Heroku deploy is gone.
-- No lint, typecheck or test scripts exist; the only package script is `start` (nodemon), which needs a live MongoDB and Twilio credentials.
+- No lint, typecheck or test scripts exist; the only package script is `start` (`node --watch ./bin/www`), which needs a live MongoDB and Twilio credentials.

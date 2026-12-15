@@ -11,7 +11,7 @@ read the section for the area you are touching before changing it.
 
 ```bash
 for f in app.js bin/www routes/*.js models/models.js seed.js; do node --check "$f"; done  # syntax only; needs nothing installed
-npm start        # dev server on :3000 via nodemon; the dev runs it; needs MONGODB_URI, ACCOUNT_SID, AUTH_TOKEN, FROM_PHONE
+npm start        # dev server on :3000 via `node --watch`; the dev runs it; needs MONGODB_URI, ACCOUNT_SID, AUTH_TOKEN, FROM_PHONE
 node seed.js     # loads events.json into MongoDB (EventMaster); the dev runs it; stays connected, stop it with Ctrl-C
 ```
 

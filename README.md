@@ -31,7 +31,7 @@ npm ci
 
 ```bash
 node seed.js   # writes the 40 events in events.json to MongoDB; stop it with Ctrl-C once it has logged them
-npm start      # nodemon ./bin/www; the app answers on http://localhost:3000
+npm start      # node --watch ./bin/www; the app answers on http://localhost:3000
 ```
 
 On the installed packages (Express 5, Mongoose 9, connect-mongo 6, Twilio 6) neither command works yet: the 2016
