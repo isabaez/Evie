@@ -8,14 +8,14 @@ winning event is confirmed. Built in 2016 with Express, Handlebars, MongoDB and 
 
 **Prerequisites**
 
-- Node.js. The code predates current releases; on Node 24, install with `--ignore-scripts` (below).
-- A MongoDB server. Mongoose 4.13 ships an old driver, so use MongoDB 5.0 or older.
+- Node.js 20.19 or newer (required by Mongoose 9 and its MongoDB driver); Node 24 works.
+- A MongoDB server supported by the MongoDB Node.js driver 7 that Mongoose 9 uses.
 - A Twilio account with a phone number that can send SMS. Signing up requires a texted verification code.
 
 **Install**
 
 ```bash
-npm ci --ignore-scripts   # plain `npm ci` fails building fsevents@1 (pulled in by nodemon@1) on recent Node
+npm ci
 ```
 
 **Configure** with environment variables (there is no `.env` loader; export them in your shell):
@@ -34,8 +34,9 @@ node seed.js   # writes the 40 events in events.json to MongoDB; stop it with Ct
 npm start      # nodemon ./bin/www; the app answers on http://localhost:3000
 ```
 
-Without `ACCOUNT_SID` or a reachable `MONGODB_URI` the server exits on startup. The SMS calls also need updating for
-the installed Twilio library before verification codes can be sent (see the Gotchas in [CLAUDE.md](CLAUDE.md)).
+On the installed packages (Express 5, Mongoose 9, connect-mongo 6, Twilio 6) neither command works yet: the 2016
+code still uses the older APIs, so `npm start` fails while loading `app.js` and `seed.js` fails on its first save.
+The rebuild is tracked in #16; see the Gotchas in [CLAUDE.md](CLAUDE.md).
 
 **Checks:** there are no tests or linters; `node --check` on each JS file is the one check (see
 [CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -52,7 +53,6 @@ views/              Handlebars templates, wrapped by views/layout.hbs
 public/             logo and stylesheets/style.css (on top of Bootstrap 3 from a CDN)
 events.json         the event catalog (Philadelphia, summer 2016) that seed.js loads
 seed.js             loads events.json into MongoDB
-schedule.js         pinged the old hosted app's /listCheck to close expired votes (that host is gone)
 ```
 
 ## Working with Claude Code
@@ -79,6 +79,7 @@ Claude follows here; [CONTRIBUTING.md](CONTRIBUTING.md) describes the same workf
 - `handlebars.md`: output escaping in `views/`.
 - `accessibility.md`: labels, form errors, contrast, focus, target size and alt text (views and styles).
 - `git-workflow.md`: the full git workflow, loaded in every session.
+- `security.md`: Dependabot, workflow hardening, secrets and new dependencies, loaded in every session.
 
 **Hooks:** a git guard blocks the git and gh commands the workflow never allows (merging into `develop` or
 `master`, force pushes, discarding uncommitted work, editing CHANGELOG.md outside a release branch, …).

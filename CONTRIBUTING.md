@@ -68,11 +68,12 @@ never opens a pull request into `main`, never edits `CHANGELOG.md` (only the mai
 ## Checks before a pull request
 
 ```bash
-for f in app.js bin/www routes/*.js models/models.js seed.js schedule.js; do node --check "$f"; done  # syntax of every JS file
+for f in app.js bin/www routes/*.js models/models.js seed.js; do node --check "$f"; done  # syntax of every JS file
 ```
 
 - That is the only automated check: there are no lint, typecheck or test scripts yet.
-- Trying the app by hand (`npm start`) needs a reachable MongoDB and Twilio credentials; see the README.
+- Trying the app by hand (`npm start`) needs a reachable MongoDB and Twilio credentials, and won't start on the
+  installed packages until the rebuild in #16; see the README.
 
 ## QA in this project
 

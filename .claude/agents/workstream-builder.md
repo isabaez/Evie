@@ -58,6 +58,6 @@ Open issues: blockers, assumptions, follow-ups, collisions with other workstream
 ## This project
 
 <!-- Filled in by /init-project (Step 3). Worktree setup steps (or a pointer to the CLAUDE.md section that has them) and which of them the caller must do (anything touching env files or secrets); files and directories never to link or copy; things that must never run twice or inside a worktree; gates safe to run in a worktree and from which directory. Facts only; no secret values; nothing sensitive if the repo is public. -->
-- No worktree setup exists: a fresh worktree has no `node_modules`, and installing is the dev's call (on Node 24 `npm ci` fails on `fsevents@1`; `--ignore-scripts` works).
-- Never run `npm start`, `seed.js` or `schedule.js` in a worktree: they need MongoDB and Twilio, and `schedule.js` calls a remote URL.
+- No worktree setup exists: a fresh worktree has no `node_modules`, and installing (`npm ci`) is the dev's call.
+- Never run `npm start` or `seed.js` in a worktree: they need MongoDB and Twilio.
 - Gate safe in a worktree: `node --check <file>`.
