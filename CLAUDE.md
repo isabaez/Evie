@@ -16,7 +16,7 @@ node seed.js     # loads events.json into MongoDB (EventMaster); the dev runs it
 ```
 
 - No lint, typecheck, test or build scripts exist.
-- `npm ci` installs on Node 24; Mongoose 9, its MongoDB driver 7 and Twilio 6 need Node 20.19 or newer.
+- `npm ci` installs on Node 24; Mongoose 9 and its MongoDB driver 7 need Node 20.19 or newer.
 - `npm start` and `node seed.js` fail on the installed packages until #16 (see Gotchas).
 
 <!-- init-project:git-workflow v3 — managed by /init-project; re-sync replaces everything up to the end marker, so put project notes below it -->
